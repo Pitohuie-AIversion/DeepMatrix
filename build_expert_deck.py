@@ -193,7 +193,7 @@ def add_chrome(prs, slide, title, section, page, accent=CYAN):
     footer.fill.solid()
     footer.fill.fore_color.rgb = BORDER
     footer.line.fill.background()
-    text_box(slide, "DEEPMATRIX · EXPERT REVIEW EDITION · 2026.07", 0.74, 7.18, 8.5, 0.18, 7.5, MUTED)
+    text_box(slide, "DeepMatrix · EXPERT REVIEW EDITION · 2026.07", 0.74, 7.18, 8.5, 0.18, 7.5, MUTED)
     return slide
 
 
@@ -293,7 +293,7 @@ def build_html(prs, meta, images_by_page, videos_by_page):
             text = shape.text.strip()
             if not text or text in seen or text == title or text == section.upper() or text == f"{idx:02d}":
                 continue
-            if text.startswith("DEEPMATRIX · EXPERT"):
+            if text.startswith("DeepMatrix · EXPERT"):
                 continue
             seen.add(text)
             parts = text.splitlines()
@@ -380,11 +380,11 @@ def build():
 
     # 01 Cover
     title = "DeepMatrix 常驻水下无人作业体系"
-    s = new_slide(1, title, "DEEPMATRIX SYSTEM", CYAN, False)
+    s = new_slide(1, title, "DeepMatrix SYSTEM", CYAN, False)
     add_picture_cover(s, cover, 5.9, 0, 7.43, 7.5)
     veil = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(7.4), Inches(7.5))
     veil.fill.solid(); veil.fill.fore_color.rgb = BG; veil.line.fill.background()
-    text_box(s, "DEEPMATRIX SYSTEM", 0.78, 0.78, 4.7, 0.32, 10, CYAN, True)
+    text_box(s, "DeepMatrix SYSTEM", 0.78, 0.78, 4.7, 0.32, 10, CYAN, True)
     text_box(s, "DeepMatrix\n常驻水下无人作业体系", 0.75, 1.35, 5.5, 1.85, 31, WHITE, True)
     text_box(s, "从单机替代，走向体系赋能", 0.78, 3.48, 4.9, 0.5, 18, SILVER)
     for i, tag in enumerate(["店区常驻", "按需唤醒", "异构协同", "少人干预"]):
@@ -462,7 +462,7 @@ def build():
         dict(label="PHOENIX", title="凤凰系列硬件矩阵", body="巡检 · 观察\n工程干预 · 海床基", accent=AMBER),
         dict(label="SEAGENT", title="软件任务智能", body="理解 · 组织\n调度 · 知识回溯", accent=GREEN),
     ], y=1.85, h=3.9, accent=CYAN)
-    add_section_band(s, "DEEPMATRIX = 总体体系   ·   凤凰系列 = 执行资源   ·   SEAgent = 任务智能层", 6.25, CYAN)
+    add_section_band(s, "DeepMatrix = 总体体系   ·   凤凰系列 = 执行资源   ·   SEAgent = 任务智能层", 6.25, CYAN)
 
     # 09
     title = "DeepMatrix 三层总体架构与职责分工"
@@ -723,7 +723,7 @@ def build():
 
     # 30
     title = "智慧深海，赋能未来：共同开启海底无人作业新阶段"
-    s = new_slide(30, title, "DEEPMATRIX · CLOSING", CYAN, False)
+    s = new_slide(30, title, "DeepMatrix · CLOSING", CYAN, False)
     add_picture_cover(s, cover, 6.2, 0, 7.133, 7.5)
     text_box(s, "智慧深海，赋能未来", 0.82, 0.82, 4.9, 0.35, 11, CYAN, True)
     text_box(s, "DeepMatrix 要升级的，\n是海底作业的\n组织方式", 0.78, 1.55, 5.45, 2.2, 29, WHITE, True, PP_ALIGN.LEFT, MSO_ANCHOR.MIDDLE)

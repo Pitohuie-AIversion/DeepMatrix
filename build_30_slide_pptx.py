@@ -61,7 +61,7 @@ def build_presentation():
         bg.line.fill.background()
         return slide
 
-    def add_header(slide, title_text, category_text="DEEPMATRIX SYSTEM"):
+    def add_header(slide, title_text, category_text="DeepMatrix SYSTEM"):
         header_box = slide.shapes.add_textbox(Inches(0.8), Inches(0.4), Inches(11.733), Inches(1.1))
         tf = header_box.text_frame
         tf.word_wrap = True
@@ -102,7 +102,7 @@ def build_presentation():
     tf1 = s1.shapes.add_textbox(Inches(1.2), Inches(1.5), Inches(5.2), Inches(4.5)).text_frame
     tf1.word_wrap = True
     p = tf1.paragraphs[0]
-    p.text = "DEEPMATRIX SYSTEM"
+    p.text = "DeepMatrix SYSTEM"
     p.font.size = Pt(12)
     p.font.bold = True
     p.font.color.rgb = ACCENT_CYAN
@@ -810,7 +810,7 @@ def build_presentation():
     tf30.vertical_anchor = MSO_ANCHOR.MIDDLE
 
     p = tf30.paragraphs[0]
-    p.text = "DEEPMATRIX SYSTEM"
+    p.text = "DeepMatrix SYSTEM"
     p.font.size = Pt(16)
     p.font.bold = True
     p.font.color.rgb = ACCENT_CYAN

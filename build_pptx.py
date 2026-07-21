@@ -44,7 +44,7 @@ def create_deck():
         bg.line.fill.background()
         return slide
 
-    def add_apple_header(slide, title_text, category_text="DEEPMATRIX"):
+    def add_apple_header(slide, title_text, category_text="DeepMatrix"):
         header_box = slide.shapes.add_textbox(Inches(0.8), Inches(0.4), Inches(11.733), Inches(1.1))
         tf = header_box.text_frame
         tf.word_wrap = True
@@ -80,7 +80,7 @@ def create_deck():
     tf1.vertical_anchor = MSO_ANCHOR.MIDDLE
 
     p0 = tf1.paragraphs[0]
-    p0.text = "DEEPMATRIX KEYNOTE"
+    p0.text = "DeepMatrix KEYNOTE"
     p0.font.size = Pt(11)
     p0.font.bold = True
     p0.font.color.rgb = ACCENT_CYAN
