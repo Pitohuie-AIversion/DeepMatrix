@@ -5,7 +5,8 @@
 > 1. **体系命名**：统一采用 **DeepMatrix** 常驻式水下无人作业体系。
 > 2. **篇幅与结构扩展**：扩充至 **30 页** 架构，完整贯穿“现状瓶颈 ➔ 场景需求（分层阐述作业需求与经济/社会价值）➔ 引入常驻式无人系统概念 ➔ DeepMatrix 体系 ➔ 7大软件模块拆分 ➔ 场景闭环与工程落地”。
 > 3. **架构与细节修正**：
->    - 底层执行端凸显“**店区**”（定点区域）常驻执行机构。
+>    - 底层执行端凸显“**定点作业区**”常驻执行机构。
+>    - “**无人作业**”统一指水下现场无人、岸基人员监管；关键节点和高风险动作保留人工审批，不等同于全流程无人干预。
 >    - 任务闭环机制（自然语言-理解-分解-调配）**单独成页**。
 >    - 软件体系**精确拆分为 7 页**，包含控制策略中“柔性海星抓取 vs 坚硬石头工程切阀”的具体案例，以及推进器故障/通信链路掉线的异常归因。
 >    - 硬件矩阵重点突出“**凤凰**”系列，去除非重点的“金牛座”描述。
@@ -44,8 +45,8 @@ Style Keywords: Professional marine engineering render, Apple Keynote presentati
 ### 互联网工程参照复核记录（采集于 2026-07-21）
 
 - **Sealien 海床机/ROV 挖沟机**：[Cable/Pipeline Work ROV](https://www.sealien.net/whole-48.html)。官网显示其采用模块化底盘、履带/滑撬等行进构型并强调维护与运输模块化。因此本手册只继承其低矮宽体、承载底盘、设备舱和外露工程模块的视觉语言，不把履带直接复制到固定式基站。
-- **Blue Logic 固定式海底对接基础**：[Subsea Docking Base](https://e-sea.bluelogic.no/main.aspx?artno=BB1965&page=article)。公开产品资料包含泥垫、吸力锚、牺牲阳极、API 17D 风格导向结构、吊装与 ROV 操作接口，说明固定基站必须具有明确的海床基础和安装维护逻辑。
-- **Blue Logic 对接站系统构成**：[Subsea Docking Station Arrangement](https://e-sea.bluelogic.no/main.aspx?artno=BB4528&page=article)。公开资料将系统拆分为海床基础和可回收对接模块，并通过感应接口完成充电和数据交换；因此提示词采用“基础 + 可回收功能模块”，而不是一个封闭巨型舱体。
+- **Blue Logic 固定式海底对接基础**：[Subsea Docking Base](https://e-sea.bluelogic.no/main.aspx?artno=BB1965&page=article)。公开产品资料包含泥垫、吸力锚、牺牲阳极、API 17D 风格导向结构、吊装与 ROV 操作接口，说明固定基站必须具有明确的海底对接基础和安装维护逻辑。
+- **Blue Logic 对接站系统构成**：[Subsea Docking Station Arrangement](https://e-sea.bluelogic.no/main.aspx?artno=BB4528&page=article)。公开资料将系统拆分为海底对接基础和可回收对接模块，并通过感应接口完成充电和数据交换；因此提示词采用“基础 + 可回收功能模块”，而不是一个封闭巨型舱体。
 - **Saab Sabertooth 驻留系统**：[Sabertooth](https://www.saab.com/products/sabertooth)。官方说明对接站用于车辆驻留、充电、数据上传和任务下载，并支持长周期水下驻留；本手册据此保留保护框架和对接接口，但不延伸为载人居住空间。
 - **Oceaneering Liberty 移动驻留系统**：[Liberty Resident System](https://www.oceaneering.com/rov-services/rov-systems/liberty-resident-system/)。官方将其描述为模块化、自包含、面向 ROV/AUV 的移动驻留对接站，说明“移动式”和“固定式”是两种不同构型。DeepMatrix 当前画面以固定海床式为主，不混入水面浮标、移动电源舱或其他未经确定的配置。
 
@@ -62,7 +63,7 @@ Style Keywords: Professional marine engineering render, Apple Keynote presentati
 * **页面标题**：DeepMatrix——从“单机替代”到“体系赋能”的深海常驻无人作业新范式
 * **页面可见内容与布局方案**：
   - **布局**：Apple 极简 Hero 封面卡片居中，深色渐变海床背景。
-  - **文本**：主标题“DeepMatrix”、副标题“面向下一代水下作业·常驻型无人作业体系”、核心节点“店区常驻 | 按需唤醒 | 异构协同 | 少人干预”。
+  - **文本**：主标题“DeepMatrix”、副标题“面向下一代水下作业·常驻型无人作业体系”、核心边界“水下现场无人 | 岸基人员监管 | 关键节点人工审批”。
 * **视觉与生图提示词 (Prompt)**：
   - **中文描述**：深海暗色海床上，一套参考海床机布局的 DeepMatrix 常驻基站位于定点作业区。主体为低矮宽体矩形底盘、开放式金属桁架和低位设备舱，牢固坐落在泥垫/滑撬式防沉降基础上；侧面设置 AUV 导向滑轨和对接接口。仅保留少量蓝绿色状态指示灯与克制的水声通信波纹，严禁空间站式圆舱、高塔和悬浮结构。
   - **画面主体提示词（MJ/Flux 通用）**：
@@ -153,7 +154,7 @@ Style Keywords: Professional marine engineering render, Apple Keynote presentati
   - **画面主体提示词（MJ/Flux 通用）**：
     > `Futuristic subsea operations center UI: Operator setting mission boundaries on a glass monitor, triggering AI orchestration down to a resident subsea robot fleet, clean 3D isometric engineering render`
 * **逐字口播话术**：
-  > “因此，我们引入常驻式无人系统新范式。核心思想是：**人不再去精细操纵电机的转速或机械臂的每一个关节，而是定义高层目标与安全边界；由智能系统去理解意图、调度店区内的常驻装备协同完成任务**。”
+  > “因此，我们引入常驻式无人系统新范式。核心思想是：**人不再去精细操纵电机的转速或机械臂的每一个关节，而是定义高层目标与安全边界；由智能系统去理解意图、调度定点作业区内的常驻装备协同完成任务**。”
 
 ---
 
@@ -163,44 +164,44 @@ Style Keywords: Professional marine engineering render, Apple Keynote presentati
 
 * **页面标题**：DeepMatrix 体系：常驻基础设施、硬件矩阵与任务智能
 * **页面可见内容与布局方案**：
-  - **布局**：核心定义公式：`DeepMatrix = 店区常驻基础设施 + 凤凰系列硬件矩阵 + SEAgent 软件任务智能`。页脚明确三者关系：DeepMatrix 是总体体系，凤凰系列是执行资源，SEAgent 是任务智能层。标明：长期驻留、按需唤醒、异构协同、少人干预、风险可控。
+  - **布局**：核心定义公式：`DeepMatrix = 定点作业区常驻基础设施 + 水下机器人硬件矩阵 + SEAgent 软件任务智能`。页脚明确三者关系：DeepMatrix 是总体体系，水下机器人矩阵是执行资源，SEAgent 是任务智能层。标明：长期驻留、按需唤醒、异构协同、少人干预、风险可控。“无人作业”特指水下现场无人、岸基人员监管，高风险动作保留人工审批。
 * **视觉与生图提示词 (Prompt)**：
-  - **中文描述**：高精度 3D 海底全景概念图。定点作业区中央是参考海床机布局的低矮宽体基站，采用矩形承载底盘、开放式工程框架、泥垫/滑撬式基础与侧向对接滑轨；凤凰系列机器人围绕其作业，细窄蓝色数据流表示通信关系。基站始终贴底，不出现空间站式建筑体量。
+  - **中文描述**：高精度 3D 海底全景概念图。定点作业区中央是参考海床机布局的低矮宽体基站，采用矩形承载底盘、开放式工程框架、泥垫/滑撬式基础与侧向对接滑轨；水下机器人围绕其作业，细窄蓝色数据流表示通信关系。基站始终贴底，不出现空间站式建筑体量。
   - **画面主体提示词（MJ/Flux 通用）**：
     > `Professional 3D ocean engineering master shot: a fixed low-profile wide-body DeepMatrix seabed equipment base surrounded by Phoenix series robots, rectangular load-bearing chassis on a broad mud mat or skid foundation, open industrial frame, low equipment cabins, exposed connectors and side docking rails, firmly grounded on deep seabed, thin blue data links, realistic serviceable industrial proportions; negative: space station, spaceship, dome, tall tower, floating platform, underwater city, fantasy architecture, oversized neon`
 * **逐字口播话术**：
-  > “DeepMatrix 是一套软硬协同的闭环体系。它涵盖了定点店区的基础设施、凤凰系列硬件执行矩阵以及上层任务智能系统，彻底打破了以往单机独立作战的旧格局。”
+  > “DeepMatrix 是一套软硬协同的闭环体系。它涵盖定点作业区基础设施、水下机器人硬件执行矩阵以及上层任务智能系统，使单机作业能力进入可编排、可监管的体系化闭环。”
 
 ---
 
-#### P9 整体三层架构细化：店区执行、环境认知与任务智能
+#### P9 整体三层架构细化：定点作业区执行、环境认知与任务智能
 
 * **页面标题**：DeepMatrix 三层总体架构与职责分工
 * **页面可见内容与布局方案**：
   - **布局**：三层悬浮 Bento 架构：
     - 顶层：智能任务与认知系统（大模型、任务规划、知识库）；
     - 中层：环境理解与任务分配系统（世界模型、多机调度）；
-    - 底层：店区常驻执行端（凤凰系列机器人与海床基）。
+    - 底层：定点作业区常驻执行端（水下机器人与海底对接站）。
 * **视觉与生图提示词 (Prompt)**：
-  - **中文描述**：三层结构的 CAD 风格立体分解图，从顶层 AI 大脑节点、中层决策代理，到底层水下店区装备。
+  - **中文描述**：三层结构的 CAD 风格立体分解图，从顶层任务智能与知识节点、中层环境理解与任务分配，到底层水下定点作业区装备。
   - **画面主体提示词（MJ/Flux 通用）**：
-    > `Three-tier exploded architectural 3D infographic: Top neural AI brain tier, Middle environment understanding & dispatch tier, Bottom resident subsea robotics tier, clean metallic style`
+    > `Three-tier exploded architectural 3D infographic: top mission intelligence and knowledge tier without a brain icon, middle environment understanding and task allocation tier, bottom resident subsea robotics and docking-station tier, clean metallic engineering style`
 * **逐字口播话术**：
-  > “DeepMatrix 架构分为清晰的三层：顶层是智能任务与认知系统，负责高级意图理解与风险推演；中间层负责环境状态建模与多机调度；底层则是常驻于‘店区’的凤凰系列硬件执行机构，三层紧密联动。”
+  > “DeepMatrix 架构分为清晰的三层：顶层是任务智能与知识系统，负责意图理解、方案解释与风险推演；中间层负责环境状态建模与多机任务分配；底层是常驻于定点作业区的水下机器人和海底对接站，三层在安全准入链内联动。”
 
 ---
 
-#### P10 底层定点执行端：常驻“店区”执行机构与海床基
+#### P10 底层定点执行端：定点作业区常驻执行机构与海底对接站
 
-* **页面标题**：常驻“店区”执行机构：为定点长期作业而生
+* **页面标题**：定点作业区常驻执行端：为长期作业而生
 * **页面可见内容与布局方案**：
-  - **布局**：重点展示“店区”（Subsea Station Zone）的常驻形态。基站造型必须参考 `pic/robot-pic/凤凰座.png` 的海床机布局：低矮宽体、矩形承载框架、双侧承重结构和上部低位设备舱；固定式版本以泥垫/防沉降底板、滑撬或吸力锚基础替代履带。用严谨的工程视角展现真实对接，不得生成空间站式主体。
+  - **布局**：重点展示“定点作业区”（Resident Subsea Operations Area，项目定义）的常驻形态。基站造型必须参考 `pic/robot-pic/凤凰座.png` 的海床机布局：低矮宽体、矩形承载框架、双侧承重结构和上部低位设备舱；固定式版本以泥垫/防沉降底板、滑撬或吸力锚基础替代履带。用严谨的工程视角展现真实对接，不得生成空间站式主体。
 * **视觉与生图提示词 (Prompt)**：
-  - **中文描述**：水下定点店区基站采用海床机式低矮宽体布局，在海底平稳立足。宽幅泥垫/防沉降底板承托矩形金属框架，可见吸力锚套筒或滑撬基础、牺牲阳极、吊装接口和少量光电飞线；上部是低矮耐压设备舱与可回收功能模块，前侧设置开放式 AUV 导向框、导向滑轨、机械限位和非接触式补能接口。机器人从水平侧向缓慢驶入完成对接，符合真实安装、吊装和维护逻辑。
+  - **中文描述**：水下定点作业区基站采用海床机式低矮宽体布局，在海底平稳立足。宽幅泥垫/防沉降底板承托矩形金属框架，可见吸力锚套筒或滑撬基础、牺牲阳极、吊装接口和少量光电飞线；上部是低矮耐压设备舱与可回收功能模块，前侧设置开放式 AUV 导向框、导向滑轨、机械限位和非接触式补能接口。机器人从水平侧向缓慢驶入完成对接，符合真实安装、吊装和维护逻辑。
   - **画面主体提示词（MJ/Flux 通用）**：
     > `Photorealistic underwater engineering render of a fixed DeepMatrix docking base derived from low-profile seabed machinery: wide rectangular load-bearing chassis on a broad mud mat or skid foundation, optional suction-anchor sleeve, twin side structures, open corrosion-resistant truss frame, sacrificial anodes, subsea guideposts and lifting interfaces, low pressure housings, one retrievable functional module, restrained power and communication flying leads, open horizontal AUV approach frame, docking guide rails, mechanical stops and aligned inductive charging interface, robot entering slowly from the side, firmly grounded on sandy seabed, realistic installation and maintenance access; negative: space station, spacecraft hatch, launch bay, dome, windows, tall tower, floating or levitating structure, sci-fi building, buried giant bunker`
 * **逐字口播话术**：
-  > “底层执行端的最大创新在于‘店区’概念。我们在关键作业区建立定点海底基站与常驻执行机构，机器人平时在店区休眠充电，接单即唤醒，消除了频繁下水回收的物流损耗。”
+  > “底层执行端的核心是定点作业区常驻模式。我们围绕关键资产建立海底对接站与常驻执行机构，机器人平时停靠补能，收到经过审批的任务后按流程唤醒，从而减少频繁布放与回收的物流损耗。”
 
 ---
 
@@ -232,25 +233,25 @@ Style Keywords: Professional marine engineering render, Apple Keynote presentati
 
 ---
 
-### 第三部分：凤凰系列硬件矩阵与基础设施（P13–P15）
+### 第三部分：水下机器人硬件矩阵与基础设施（P13–P15）
 
-#### P13 凤凰系列硬件矩阵总览：常驻式执行端家族
+#### P13 水下机器人硬件矩阵总览：常驻式执行端家族
 
-* **页面标题**：凤凰系列硬件矩阵：常驻水下作业的执行底座
+* **页面标题**：水下机器人硬件矩阵：常驻水下作业的执行底座
 * **页面可见内容与布局方案**：
-  - **布局**：使用 `pic/robot-pic/` 内真实产品图，按四张产品卡呈现：凤凰 AUV（内部参数待确认）、观察级 ROV、工作级 ROV、Phoenix 600 ROV 挖沟机。海床基不作为 Phoenix 600 的产品属性，而在 P15 以“在研/规划基础设施”单独呈现。
+  - **布局**：使用 `pic/robot-pic/` 内真实产品图，按四张产品卡呈现：巡检 AUV（内部参数待确认）、观察级 ROV、工作级 ROV、Phoenix 600 ROV 挖沟机。海底对接站不作为 Phoenix 600 的产品属性，而在 P15 以“在研/规划基础设施”单独呈现。
   - **公开参考参数（采集于 2026-07-21）**：
     - 观察级 ROV：600 msw；有效载荷 ≥16 kg；框架提升能力 100 kg；空气中重量 160 kg；尺寸 1200 × 850 × 600 mm；5 自由度机械臂。
     - 工作级 ROV（官网参考配置）：4000 msw，可选 6000 msw；250 hp；有效载荷 350 kg；穿框提升力 4000 kg；空气中重量 4750 kg；尺寸 3.6 × 2 × 2 m；12 路以上通用液压工具接口。
     - Phoenix 600 ROV 挖沟机：额定 3000 m，用于海底电缆安装、埋设及其他海床干预作业；其余参数以项目技术协议为准。
-    - 凤凰 AUV：本轮未在 Sealien 官网检索到可直接对应的公开产品参数，页面标注“内部参数待确认”，不得自行补齐。
+    - 巡检 AUV：本轮未在 Sealien 官网检索到可直接对应的公开产品参数，页面标注“内部参数待确认”，不得自行补齐。
   - **参数口径**：官网技术参数均为公开参考值，不代表本项目最终配置；项目配置、验收指标和已验证状态须以技术协议与测试记录为准。
 * **视觉与生图提示词 (Prompt)**：
-  - **中文描述**：深色钛金属展台与克制的海洋工程灯光背景，中央区域留空，用于后期放置真实凤凰系列产品抠图；不生成机器人、不生成品牌文字。
+  - **中文描述**：深色钛金属展台与克制的海洋工程灯光背景，中央区域留空，用于后期放置真实水下机器人产品抠图；不生成机器人、不生成品牌文字。
   - **画面主体提示词（MJ/Flux 通用）**：
     > `Empty dark titanium product showcase stage for subsea robotics, restrained marine engineering lighting, precise floor grid, four clean placement zones, premium corporate presentation background, no robots, no logos, no text`
 * **逐字口播话术**：
-  > “硬件方面，本页采用真实产品素材与 Sealien 官网公开参考参数。观察级 ROV 的公开深度等级为 600 米、有效载荷不低于 16 千克；工作级 ROV 的官网参考配置为 4000 米、可选 6000 米、250 马力和 350 千克有效载荷；Phoenix 600 是额定 3000 米的 ROV 挖沟与埋缆系统。凤凰 AUV 的公开参数尚未核实，因此保留‘内部参数待确认’。这些数据用于能力说明，最终项目配置仍以技术协议和测试记录为准。”
+  > “硬件方面，本页采用真实产品素材与 Sealien 官网公开参考参数。观察级 ROV 的公开深度等级为 600 米、有效载荷不低于 16 千克；工作级 ROV 的官网参考配置为 4000 米、可选 6000 米、250 马力和 350 千克有效载荷；Phoenix 600 是额定 3000 米的 ROV 挖沟与埋缆系统。巡检 AUV 的公开参数尚未核实，因此保留‘内部参数待确认’。这些数据用于能力说明，最终项目配置仍以技术协议和测试记录为准。”
 
 ---
 
@@ -258,27 +259,27 @@ Style Keywords: Professional marine engineering render, Apple Keynote presentati
 
 * **页面标题**：能力互补：覆盖扫测、复核、工程干预与复检
 * **页面可见内容与布局方案**：
-  - **布局**：横向任务链：广域探测（凤凰AUV）➔ 近场高清确认（观察级ROV）➔ 复杂工程切阀操作（工作级ROV）➔ 闭环复检（AUV）。
+  - **布局**：横向任务链：广域探测（巡检 AUV）➔ 近场高清复核（观察级 ROV）➔ 工程干预（工作级 ROV，关键动作经人工审批）➔ 闭环复检（AUV/ROV）。
 * **视觉与生图提示词 (Prompt)**：
   - **中文描述**：水下任务全流程横向渲染全景：AUV 水中扫测、轻型 ROV 灯光复核、重型 ROV 用机械臂旋转阀门，线条流畅自然。
   - **画面主体提示词（MJ/Flux 通用）**：
     > `Horizontal underwater mission chain render: AUV scanning pipe, Light ROV spotlight inspecting valve, Heavy ROV turning handle with robotic arm, CAD realism`
 * **逐字口播话术**：
-  > “凤凰系列装备分工明确：AUV 负责大范围扫描，轻型 ROV 负责近场近距离光学/声呐复核，重型 ROV 携工具完成强力切阀或清理，形成了完整的工程能力梯队。”
+  > “水下机器人装备分工明确：AUV 负责大范围扫描，轻型 ROV 负责近场近距离光学/声呐复核，重型 ROV 携工具完成强力切阀或清理，形成了完整的工程能力梯队。”
 
 ---
 
-#### P15 店区基础设施与能源通信保障：长期驻留的物理基石
+#### P15 定点作业区基础设施与能源通信保障：长期驻留的物理基石
 
-* **页面标题**：店区基础设施：停靠、非接触式补能与边缘中继
+* **页面标题**：定点作业区基础设施
 * **页面可见内容与布局方案**：
-  - **布局**：海床基概念解剖图以海床机低矮宽体底盘为母型，并按“固定海床基础 + 可回收功能模块”拆分。在矩形承载框架内标出泥垫/滑撬式防沉降结构、可选吸力锚接口、非接触式感应充电接口、水声通信中继、耐压边缘算力模块、吊装接口与维护可达空间。明确标注“DeepMatrix 在研/规划基础设施，非 Phoenix 600 产品参数”，各能力按“已验证/在研/规划”标注状态。
+  - **布局**：海底对接站概念解剖图以海床机低矮宽体底盘为母型，并按“固定海底对接基础 + 可回收功能模块”拆分。在矩形承载框架内标出泥垫/滑撬式防沉降结构、可选吸力锚接口、非接触式感应充电接口、水声通信中继、耐压边缘计算模块、吊装接口与维护可达空间。明确标注“DeepMatrix 在研/规划基础设施，非 Phoenix 600 产品参数”，各能力按“已验证/在研/规划”标注状态。
 * **视觉与生图提示词 (Prompt)**：
-  - **中文描述**：海床机式低矮基站的工程切面 3D 渲染。宽幅泥垫/滑撬基础和矩形承载框架负责防沉降与安装，可见吸力锚接口、牺牲阳极、导向柱和吊装点；框架内以“固定海床基础 + 可回收功能模块”分层布置低位耐压设备舱、感应充电组件、水声通信模块、光电飞线与 ROV 可操作连接器。前部开放式 AUV 导向滑轨与机械限位清晰，绿色仅用于小面积接口状态指示。
+  - **中文描述**：海床机式低矮基站的工程切面 3D 渲染。宽幅泥垫/滑撬基础和矩形承载框架负责防沉降与安装，可见吸力锚接口、牺牲阳极、导向柱和吊装点；框架内以“固定海底对接基础 + 可回收功能模块”分层布置低位耐压设备舱、感应充电组件、水声通信模块、光电飞线与 ROV 可操作连接器。前部开放式 AUV 导向滑轨与机械限位清晰，绿色仅用于小面积接口状态指示。
   - **画面主体提示词（MJ/Flux 通用）**：
     > `Detailed CAD section render of a low-profile fixed DeepMatrix seabed docking system, clearly divided into seabed docking base and retrievable docking module: broad mud mat or skid foundation, optional suction-anchor interface, wide rectangular load-bearing chassis, open corrosion-resistant truss frame, sacrificial anodes, API-style guideposts, lifting receptacles, low pressure housings, accessible ROV hot-stab and subsea connectors, restrained optical and electrical flying leads, compact acoustic communication module, aligned inductive charging interface, open horizontal AUV guide rails and mechanical stops, realistic installation and maintenance clearances, subtle green interface indicator only; negative: space station, space habitat, dome, observation windows, tower, floating platform, fantasy building, giant glowing reactor, sealed human habitat`
 * **逐字口播话术**：
-  > “店区基础设施承担停靠、补能、通信中继与边缘计算。这里需要区分已验证模块和规划能力：对已经完成样机测试的部分给出实测指标；尚处于集成阶段的能力明确标注‘在研’，避免把目标架构表述为既成事实。”
+  > “定点作业区基础设施承担停靠、补能、通信中继与边缘计算。这里需要区分已验证模块和规划能力：对已经完成样机测试的部分给出实测指标；尚处于集成阶段的能力明确标注‘在研’，避免把目标架构表述为既成事实。”
 
 ---
 
@@ -286,7 +287,7 @@ Style Keywords: Professional marine engineering render, Apple Keynote presentati
 
 #### P16 软件模块 1：自然语言交互系统
 
-* **页面标题**：01. 基于垂域知识的水下自然语言交互系统
+* **页面标题**：01. 海洋工程领域知识增强的自然语言交互系统
 * **页面可见内容与布局方案**：
   - **布局**：对话式 UI 界面展示。操作员输入“检查 2 号防喷器渗漏情况”，系统自动补全参数并询问“是否同时调用近场高清摄像头？”
 * **视觉与生图提示词 (Prompt)**：
@@ -294,7 +295,7 @@ Style Keywords: Professional marine engineering render, Apple Keynote presentati
   - **画面主体提示词（MJ/Flux 通用）**：
     > `Enterprise AI Chatbot UI dashboard: Prompt window showing subsea domain LLM conversation, technical parameter auto-fill card, clean dark design`
 * **逐字口播话术**：
-  > “**软件模块 1 是自然语言交互系统**。我们基于深海工程垂域语料训练模型，操作员用普通话或英文下发模糊指令，模型能自动识别专业资产名称，并主动反问补充缺失的关键约束。”
+  > “**软件模块 1 是自然语言交互系统**。我们通过海洋工程领域语料、设备参数和作业规程增强专业理解能力，操作员用中文或英文提出任务需求后，系统识别资产与作业对象，并主动反问补充缺失的关键约束。”
 
 ---
 
@@ -365,7 +366,7 @@ Style Keywords: Professional marine engineering render, Apple Keynote presentati
     - 故障 A：推进器异常卡死 ➔ 故障隔离、剩余推力重分配、任务中止；具备返航能力则返航，否则按机型进入安全保持或应急回收模式；
     - 故障 B：通信链路掉线 ➔ 进入预设失联策略。AUV 可按任务配置返航、等待或应急上浮；ROV 按缆控状态、剩余推力和回收流程处置，不笼统采用“定时上浮”。
 * **视觉与生图提示词 (Prompt)**：
-  - **中文描述**：水下机器人推进器红字报错“Motor #3 Stalled”，HUD 实时显示力矩重分配与退回店区的自主降级路径。
+  - **中文描述**：水下机器人推进器红字报错“Motor #3 Stalled”，HUD 实时显示力矩重分配与退回定点作业区的自主降级路径。
   - **画面主体提示词（MJ/Flux 通用）**：
     > `Diagnostic anomaly handling UI: Subsea ROV thruster error warning 'Motor #3 Fault', showing real-time thrust vector compensation and autonomous fallback path toward a low-profile wide-body seabed machinery docking base icon, rectangular grounded chassis, no architectural or space-station form`
 * **逐字口播话术**：
@@ -389,17 +390,17 @@ Style Keywords: Professional marine engineering render, Apple Keynote presentati
 
 ### 第五部分：场景闭环、路线验证与开放合作（P23–P30）
 
-#### P23 典型场景演练（1）：常规周期巡检与店区唤醒
+#### P23 典型场景演练（1）：常规周期巡检与定点作业区唤醒
 
-* **页面标题**：场景闭环（1）：周期任务下发与店区机器人按需唤醒
+* **页面标题**：场景闭环（1）：周期任务下发与定点作业区机器人按需唤醒
 * **页面可见内容与布局方案**：
-  - **布局**：时间步 1 ➔ 2：驻留节点收到周期计划 ➔ 海床机式基站解除机械锁止，凤凰 AUV 沿开放式水平导向滑轨驶离对接位并开展巡线。不得使用“舱门打开/从空间舱出舱”的视觉语言。
+  - **布局**：时间步 1 ➔ 2：驻留节点收到周期计划 ➔ 海床机式基站解除机械锁止，巡检 AUV 沿开放式水平导向滑轨驶离对接位并开展巡线。不得使用“舱门打开/从空间舱出舱”的视觉语言。
 * **视觉与生图提示词 (Prompt)**：
-  - **中文描述**：低矮宽体、牢固贴底的海床机式基站解除机械锁止，黄色凤凰 AUV 从前侧开放式水平导向滑轨平稳驶离。基站坐落在泥垫/滑撬基础上，具有矩形承载框架、低位可回收功能模块、少量外露光电飞线、牺牲阳极、导向柱和吊装接口；没有封闭舱门、圆舱或高塔。
+  - **中文描述**：低矮宽体、牢固贴底的海床机式基站解除机械锁止，黄色巡检 AUV 从前侧开放式水平导向滑轨平稳驶离。基站坐落在泥垫/滑撬基础上，具有矩形承载框架、低位可回收功能模块、少量外露光电飞线、牺牲阳极、导向柱和吊装接口；没有封闭舱门、圆舱或高塔。
   - **画面主体提示词（MJ/Flux 通用）**：
     > `A yellow Phoenix AUV departing from the open horizontal guide rails of a low-profile wide-body fixed DeepMatrix seabed docking base, mechanical lock released, broad mud mat or skid foundation, rectangular load-bearing chassis, open industrial frame, low retrievable equipment module, sacrificial anodes, subsea guideposts, lifting interfaces, restrained power and communication flying leads, firmly grounded on seabed, realistic underwater work lights and hydrodynamics; negative: opening spacecraft hatch, space station, launch bay, dome, windows, tall tower, floating platform, fantasy architecture, giant enclosed garage`
 * **逐字口播话术**：
-  > “下面进入场景演示。第一阶段：店区基站接收周期计划，凤凰 AUV 从无线充电状态被自动唤醒，解除机械锁止后沿开放式导向滑轨驶离对接位，开启大范围管道扫测。”
+  > “下面进入场景演示。第一阶段：定点作业区基站接收周期计划，巡检 AUV 从停靠补能状态被自动唤醒，解除机械锁止后沿开放式导向滑轨驶离对接位，开启大范围管道扫测。”
 
 ---
 
@@ -409,9 +410,9 @@ Style Keywords: Professional marine engineering render, Apple Keynote presentati
 * **页面可见内容与布局方案**：
   - **布局**：时间步 3 ➔ 4：AUV 在边缘端识别疑似渗漏 ➔ 通过弱水声链路回传压缩事件摘要、置信度与位置 ➔ SEAgent 生成复核与处置建议 ➔ 人员完成关键节点审批 ➔ 观察级或工作级 ROV 按需出动。
 * **视觉与生图提示词 (Prompt)**：
-  - **中文描述**：AUV 前向声呐发现油气渗漏羽流，高亮警示框浮现，右侧大脑接收后触发工作级 ROV 出舱救援指令。
+  - **中文描述**：AUV 前向声呐发现疑似油气渗漏羽流，高亮警示框浮现；右侧 SEAgent 任务编排界面生成近场复核建议，并在人员审批后形成观察级或工作级 ROV 的候选任务。
   - **画面主体提示词（MJ/Flux 通用）**：
-    > `Subsea oil leak detection visual: Sonar detecting plume from underwater pipe, glowing warning alert dispatched to central AI manager, CAD engineering style`
+    > `Subsea oil leak review workflow: forward-looking sonar detects a suspected plume near a pipeline, restrained warning overlay with confidence and location, SEAgent mission-orchestration dashboard proposes a near-field verification task awaiting human approval, observation-class and work-class ROV shown only as candidate resources, realistic CAD engineering style, no brain icon, no automatic rescue command`
 * **逐字口播话术**：
   > “第二阶段：AUV 在边缘端识别疑似渗漏，通过弱水声链路回传压缩事件摘要、置信度和位置。SEAgent 结合资产履历生成复核与重规划建议；关键处置节点经人员审批后，再调度合适的 ROV 前往现场。”
 
@@ -450,7 +451,7 @@ Style Keywords: Professional marine engineering render, Apple Keynote presentati
 * **页面标题**：工程路线：从数字孪生、样机测试到商业常驻
 * **页面可见内容与布局方案**：
   - **布局**：5 阶段天梯图，并在每阶段下方给出验收门槛和证据编号：
-    1. 仿真数字孪生（完成状态待验收材料确认）；2. 单机算法与接口（完成状态待测试报告确认）；3. 店区与海床基试验场闭环（在研）；4. 典型海域示范（规划）；5. 7×24 商业常驻（目标）。
+    1. 仿真数字孪生（完成状态待验收材料确认）；2. 单机算法与接口（完成状态待测试报告确认）；3. 定点作业区与海底对接站试验场闭环验证（在研）；4. 典型海域示范（规划）；5. 7×24 商业常驻（目标）。
 * **视觉与生图提示词 (Prompt)**：
   - **中文描述**：5 节点立体工程里程碑天梯图，前两个节点显示绿色已完成打勾，第三个节点显示蓝光在研。
   - **画面主体提示词（MJ/Flux 通用）**：

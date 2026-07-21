@@ -387,7 +387,7 @@ def build():
     text_box(s, "DeepMatrix SYSTEM", 0.78, 0.78, 4.7, 0.32, 10, CYAN, True)
     text_box(s, "DeepMatrix\n常驻水下无人作业体系", 0.75, 1.35, 5.5, 1.85, 31, WHITE, True)
     text_box(s, "从单机替代，走向体系赋能", 0.78, 3.48, 4.9, 0.5, 18, SILVER)
-    for i, tag in enumerate(["店区常驻", "按需唤醒", "异构协同", "少人干预"]):
+    for i, tag in enumerate(["水下现场无人", "岸基人员监管", "关键节点审批", "风险可控"]):
         pill(s, tag, 0.78 + (i % 2) * 1.75, 4.38 + (i // 2) * 0.54, 1.55, GREEN if i % 2 == 0 else CYAN)
     text_box(s, "深海智人 SEALIEN ROBOTICS  ·  专家汇报版  ·  2026.07", 0.78, 6.72, 5.2, 0.28, 9, MUTED)
     text_box(s, "01 / 30", 11.9, 7.02, 0.7, 0.22, 8, MUTED, True, PP_ALIGN.RIGHT)
@@ -458,11 +458,11 @@ def build():
     title = "DeepMatrix 体系：常驻基础设施、硬件矩阵与任务智能"
     s = new_slide(8, title, "PART 2 · SYSTEM DEFINITION", CYAN)
     add_flow(s, [
-        dict(label="FOUNDATION", title="店区常驻基础设施", body="停靠 · 补能\n通信 · 边缘计算", accent=BLUE),
-        dict(label="PHOENIX", title="凤凰系列硬件矩阵", body="巡检 · 观察\n工程干预 · 海床基", accent=AMBER),
+        dict(label="FOUNDATION", title="定点作业区常驻基础设施", body="停靠 · 补能\n通信 · 边缘计算", accent=BLUE),
+        dict(label="ROBOTICS", title="水下机器人硬件矩阵", body="巡检 · 观察\n工程干预", accent=AMBER),
         dict(label="SEAGENT", title="软件任务智能", body="理解 · 组织\n调度 · 知识回溯", accent=GREEN),
     ], y=1.85, h=3.9, accent=CYAN)
-    add_section_band(s, "DeepMatrix = 总体体系   ·   凤凰系列 = 执行资源   ·   SEAgent = 任务智能层", 6.25, CYAN)
+    add_section_band(s, "DeepMatrix = 总体体系   ·   水下机器人矩阵 = 执行资源   ·   SEAgent = 任务智能层", 6.25, CYAN)
 
     # 09
     title = "DeepMatrix 三层总体架构与职责分工"
@@ -470,7 +470,7 @@ def build():
     layers = [
         ("L3 · 智能任务与认知层", "意图澄清 · 任务草案 · 知识检索 · 方案解释", GREEN),
         ("L2 · 环境理解与任务分配层", "状态建模 · 约束求解 · 冲突检查 · 安全准入", CYAN),
-        ("L1 · 店区常驻执行端", "凤凰系列机器人 · 海床基 · 边缘计算 · 确定性控制", AMBER),
+        ("L1 · 定点作业区常驻执行端", "水下机器人 · 海底对接站 · 边缘计算 · 确定性控制", AMBER),
     ]
     for i, (head, body, color) in enumerate(layers):
         y = 1.62 + i * 1.65
@@ -480,12 +480,12 @@ def build():
         pill(s, "责任边界清晰", 10.85, y + 0.86, 1.3, color)
 
     # 10
-    title = "常驻“店区”执行机构：为定点长期作业而生"
-    s = new_slide(10, title, "PART 2 · SUBSEA STATION ZONE", AMBER)
+    title = "定点作业区常驻执行端：为长期作业而生"
+    s = new_slide(10, title, "PART 2 · RESIDENT SUBSEA OPERATIONS AREA", AMBER)
     card(s, 0.72, 1.55, 5.35, 5.25, fill=CARD_ALT, border=AMBER)
     add_picture_contain(s, phoenix, 0.9, 1.83, 5.0, 3.8)
-    text_box(s, "驻留作业区，而不是泛指整个海域", 1.05, 5.73, 4.7, 0.45, 14, WHITE, True, PP_ALIGN.CENTER)
-    pill(s, "真实产品素材", 2.65, 6.25, 1.5, GREEN)
+    text_box(s, "海床作业装备构型参照 · 非对接站实物", 1.05, 5.73, 4.7, 0.45, 13, WHITE, True, PP_ALIGN.CENTER)
+    pill(s, "构型参照", 2.65, 6.25, 1.5, AMBER)
     add_bento_grid(s, [
         dict(label="ZONE", title="预定义作业区", body="资产范围、安全航路、禁入区与退出路径。", accent=AMBER),
         dict(label="DOCK", title="停靠与补能", body="导向、锁止、连接状态与能量预算。", accent=GREEN),
@@ -522,12 +522,12 @@ def build():
     ], cols=2, x=5.45, y=1.55, w=7.17, h=5.25, gap=0.18)
 
     # 13
-    title = "凤凰系列硬件矩阵：公开参考参数与能力边界"
-    s = new_slide(13, title, "PART 3 · PHOENIX HARDWARE", AMBER)
+    title = "水下机器人硬件矩阵：公开参考参数与能力边界"
+    s = new_slide(13, title, "PART 3 · SUBSEA ROBOTICS", AMBER)
     add_bento_grid(s, [
-        dict(label="PHOENIX 01", title="凤凰 AUV", body="广域巡检与管线扫测\n内部参数待确认", accent=CYAN, image=auv, badge="待确认"),
-        dict(label="PHOENIX 02", title="观察级 ROV", body="600 msw · ≥16 kg 载荷\n160 kg · 5-DOF 机械臂", accent=GREEN, image=observe_rov),
-        dict(label="PHOENIX 03", title="工作级 ROV", body="4000 msw（可选 6000）\n250 hp · 350 kg 载荷\n>12 路液压工具接口", accent=AMBER, image=work_rov),
+        dict(label="AUV · NAME TBD", title="巡检 AUV", body="广域巡检与管线扫测\n型号与参数待确认", accent=CYAN, image=auv, badge="待确认"),
+        dict(label="INSPECTION ROV", title="观察级 ROV", body="600 msw · ≥16 kg 载荷\n160 kg · 5-DOF 机械臂", accent=GREEN, image=observe_rov),
+        dict(label="WORK-CLASS ROV", title="工作级 ROV", body="4000 msw（可选 6000）\n250 hp · 350 kg 载荷\n>12 路液压工具接口", accent=AMBER, image=work_rov),
         dict(label="PHOENIX 600", title="ROV 挖沟机", body="额定 3000 m\n海缆安装、埋设与海床干预", accent=PURPLE, image=phoenix),
     ], cols=4, y=1.5, h=4.95, gap=0.16)
     add_section_band(s, "公开参数来源：Sealien 官网｜采集 2026-07-21｜最终配置以技术协议与测试记录为准", 6.57, AMBER)
@@ -536,7 +536,7 @@ def build():
     title = "能力互补：覆盖扫测、复核、工程干预与复检"
     s = new_slide(14, title, "PART 3 · END-TO-END TASK CHAIN", GREEN)
     add_flow(s, [
-        dict(label="STEP 1", title="广域扫测", body="凤凰 AUV\n低成本覆盖长距离", accent=CYAN),
+        dict(label="STEP 1", title="广域扫测", body="巡检 AUV\n低成本覆盖长距离", accent=CYAN),
         dict(label="STEP 2", title="近场复核", body="观察级 ROV\n识别真实缺陷或误报", accent=GREEN),
         dict(label="STEP 3", title="工程干预", body="工作级 ROV\n按审批调用工具", accent=AMBER),
         dict(label="STEP 4", title="复检归档", body="观察级 ROV / AUV\n结果写入资产履历", accent=PURPLE),
@@ -544,7 +544,7 @@ def build():
     add_section_band(s, "异构协同 ≠ 多台机器同时下水；而是合适的装备在合适的时间完成合适的任务", 6.33, GREEN)
 
     # 15
-    title = "店区基础设施：在研停靠、补能与边缘中继"
+    title = "定点作业区基础设施"
     s = new_slide(15, title, "PART 3 · RESIDENT INFRASTRUCTURE", CYAN)
     add_bento_grid(s, [
         dict(label="DOCKING", title="可靠停靠", body="导向、锁止、防泥沙与连接状态检测。", accent=AMBER, badge="在研"),
@@ -555,7 +555,7 @@ def build():
     add_section_band(s, "DeepMatrix 在研/规划基础设施 · 非 Phoenix 600 现有产品参数", 6.57, CYAN)
 
     # 16
-    title = "01. 基于垂域知识的水下自然语言交互系统"
+    title = "01. 海洋工程领域知识增强的自然语言交互系统"
     s = new_slide(16, title, "PART 4 · SEAGENT MODULE 01", CYAN)
     card(s, 7.3, 1.55, 5.32, 5.25, fill=CARD_ALT, border=CYAN)
     add_picture_cover(s, soft3, 7.48, 1.75, 4.96, 3.2)
@@ -641,16 +641,16 @@ def build():
     add_section_band(s, "知识必须具备：来源 · 版本 · 权限 · 有效期 · 引用记录", 6.36, GREEN)
 
     # 23
-    title = "场景闭环（1）：周期任务下发与店区机器人按需唤醒"
+    title = "场景闭环（1）：周期任务下发与定点作业区机器人按需唤醒"
     s = new_slide(23, title, "PART 5 · SCENARIO 01", CYAN)
     card(s, 8.7, 1.55, 3.92, 5.25, fill=CARD_ALT, border=CYAN)
     add_picture_contain(s, auv, 8.9, 1.85, 3.5, 3.4)
-    text_box(s, "凤凰 AUV", 9.0, 5.45, 3.3, 0.42, 16, WHITE, True, PP_ALIGN.CENTER)
+    text_box(s, "巡检 AUV", 9.0, 5.45, 3.3, 0.42, 16, WHITE, True, PP_ALIGN.CENTER)
     pill(s, "按需唤醒", 10.0, 6.0, 1.3, GREEN)
     add_bento_grid(s, [
         dict(label="PLAN", title="读取周期计划", body="核对资产范围、历史履历和安全边界。", accent=CYAN),
         dict(label="CHECK", title="检查装备状态", body="电量、传感器、航线与通信窗口。", accent=AMBER),
-        dict(label="LAUNCH", title="审批后出舱", body="沿预设走廊开展声呐与光学扫测。", accent=GREEN),
+        dict(label="LAUNCH", title="审批后启航", body="沿导向滑轨驶离，进入预设巡检走廊。", accent=GREEN),
         dict(label="COMMS", title="弱链路回传", body="只回传位置、健康状态和必要摘要。", accent=PURPLE),
     ], cols=2, x=0.72, y=1.55, w=7.8, h=5.25)
 
@@ -684,7 +684,7 @@ def build():
     text_box(s, "SEAgent 1.0 闭环测试", 0.95, 1.8, 5.35, 0.4, 15, CYAN, True)
     add_movie_or_link(s, SEAGENT / "demo.mp4", soft3, 0.95, 2.32, 5.35, 3.0)
     text_box(s, "请核对：日期 · 环境 · 任务 · 指标 · 结果边界", 0.98, 5.57, 5.25, 0.55, 10.5, SILVER, False, PP_ALIGN.CENTER)
-    text_box(s, "凤凰系列装备动画/展示", 7.0, 1.8, 5.35, 0.4, 15, GREEN, True)
+    text_box(s, "水下机器人装备动画/展示", 7.0, 1.8, 5.35, 0.4, 15, GREEN, True)
     add_movie_or_link(s, VIDEO / "凤凰座动画视频.mp4", phoenix, 7.0, 2.32, 5.35, 3.0)
     text_box(s, "动画用于结构展示，不等同于海试证据", 7.02, 5.57, 5.25, 0.55, 10.5, SILVER, False, PP_ALIGN.CENTER)
     pill(s, "以测试记录为准", 5.76, 6.35, 1.8, AMBER)
@@ -695,7 +695,7 @@ def build():
     add_flow(s, [
         dict(label="STAGE 1", title="数字孪生", body="任务流程\n异常分支", accent=GREEN, badge="待核验"),
         dict(label="STAGE 2", title="单机接口", body="语言任务\n控制闭环", accent=GREEN, badge="待核验"),
-        dict(label="STAGE 3", title="店区闭环", body="停靠补能\n多机协同", accent=CYAN, badge="在研"),
+        dict(label="STAGE 3", title="定点作业区闭环", body="停靠补能\n多机协同", accent=CYAN, badge="在研"),
         dict(label="STAGE 4", title="典型海域", body="场景示范\n工程验收", accent=PURPLE, badge="规划"),
         dict(label="STAGE 5", title="商业常驻", body="长期运营\n规模复制", accent=AMBER, badge="目标"),
     ], y=1.83, h=4.25, accent=GREEN)

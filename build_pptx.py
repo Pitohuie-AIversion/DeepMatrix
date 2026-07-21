@@ -200,9 +200,9 @@ def create_deck():
     add_apple_header(slide3, "总体架构：DeepMatrix 三层协同闭环体系", "SYSTEM ARCHITECTURE")
 
     tiers = [
-        ("01  软件矩阵：SEAgent 任务大脑", "面向自然语言任务发布，负责环境理解、多机任务分解、资源调度、策略选择、子任务监控、异常处置与知识积累闭环。", ACCENT_GREEN),
+        ("01  软件矩阵：SEAgent 任务编排", "面向自然语言任务发布，负责环境理解、多机任务分解、资源调度、策略选择、子任务监控、异常处置与知识积累闭环。", ACCENT_GREEN),
         ("02  硬件矩阵：异构执行端装备", "由广域巡检 AUV、近场观测电动 ROV、工作级 ROV 及专用重型机器人构成异构分工执行实体。", ACCENT_CYAN),
-        ("03  基础设施：海床基保障与边缘算力", "承担驻留停靠、无导线无线充电、高带宽通信、数据回传中继、边缘算力支撑与安全自恢复。", TEXT_WHITE)
+        ("03  基础设施：海底对接站保障与边缘计算", "承担驻留停靠、感应式补能、通信中继、数据回传、边缘计算支撑与安全恢复。", TEXT_WHITE)
     ]
 
     for idx, (title, desc, color) in enumerate(tiers):
@@ -239,7 +239,7 @@ def create_deck():
         ("观察级电动 ROV", "观察级ROV.png", "近场高清观测轻型干预"),
         ("工作级 ROV", "工作级ROV.png", "重型切阀水下工程作业"),
         ("金牛座机器人", "金牛座.png", "专用重型作业机器人"),
-        ("海床基与凤凰座", "凤凰座.png", "驻留停靠充电与中继算力")
+        ("海床作业装备构型参照", "凤凰座.png", "仅参考低矮宽体布局，非海底对接站实物")
     ]
 
     for idx, (title, img_name, desc) in enumerate(robots):
@@ -290,14 +290,14 @@ def create_deck():
     tf_l.word_wrap = True
 
     p = tf_l.paragraphs[0]
-    p.text = "SEAgent 的大脑定位与能力"
+    p.text = "SEAgent 的任务编排定位与能力"
     p.font.size = Pt(16)
     p.font.bold = True
     p.font.color.rgb = ACCENT_GREEN
     p.font.name = "Microsoft YaHei"
 
     points = [
-        "介于人脑指令与底层硬件控制系统之间的调度大脑",
+        "介于人的任务需求与底层硬件控制系统之间的任务编排与调度层",
         "自然语言任务解析：将抽象目标分解为依赖约束关系图",
         "全局多机资源调度：结合电量、载荷、通信动态分配方案",
         "多模态环境态势推演：基于世界模型实现状态预测与风险推演",
@@ -355,7 +355,7 @@ def create_deck():
     p.font.color.rgb = ACCENT_CYAN
 
     p = tf2.add_paragraph()
-    p.text = "【定位】多机器人、多任务、多约束决策中枢\n\n【核心问题】\n1. 将自然语言指令转化为任务依赖图与约束集合。\n2. 抽象机器人能力、时间窗口、能源与安全约束。\n3. 环境变化或装备异常时实现秒级动态重规划。\n\n【技术路线】\nLLM任务解析 + 约束生成 + MILP/Gurobi求解 + MARL/MAPPO搜索 + 方案解释。"
+    p.text = "【定位】多机器人、多任务、多约束决策中枢\n\n【核心问题】\n1. 将自然语言指令转化为任务依赖图与约束集合。\n2. 抽象机器人能力、时间窗口、能源与安全约束。\n3. 环境变化或装备异常时执行动态重规划，性能以基准测试为准。\n\n【技术路线】\nLLM任务解析 + 约束生成 + MILP/Gurobi求解 + MARL/MAPPO搜索 + 方案解释。"
     p.font.size = Pt(11)
     p.font.color.rgb = TEXT_SILVER
 

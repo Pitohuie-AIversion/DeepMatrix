@@ -121,7 +121,7 @@ def build_presentation():
     p.space_before = Pt(10)
 
     p = tf1.add_paragraph()
-    p.text = "店区常驻  •  按需唤醒  •  异构协同  •  少人干预"
+    p.text = "定点作业区常驻  •  按需唤醒  •  异构协同  •  少人干预"
     p.font.size = Pt(13)
     p.font.bold = True
     p.font.color.rgb = ACCENT_GREEN
@@ -253,7 +253,7 @@ def build_presentation():
     s6 = add_blank_slide()
     add_header(s6, "常驻式水下无人作业面临六类系统性约束", "PART 1: SYSTEM CONSTRAINTS")
     constraints = [
-        ("能源长期补给", "脱离母船后如何实现可靠的长期驻留与水下无导线充电补能"),
+        ("能源长期补给", "脱离母船后如何实现可靠的长期驻留与水下感应式补能"),
         ("极弱水声通信", "几十字节/秒超低带宽与高时延下，如何传递关键控制决策"),
         ("异构装备协同", "不同形态、不同功能的机器人如何形成无冲突平行作业团队"),
         ("复杂水体环境", "浑浊水质、突变涌浪流速与海底地形动态扰动下的环境感知"),
@@ -290,7 +290,7 @@ def build_presentation():
     p.font.color.rgb = ACCENT_GREEN
     
     p = tf.add_paragraph()
-    p.text = "• 人类的角色升级：目标定义者、安全边界设定者与核心关键节点审核者\n• 系统的角色担当：语言意图理解、全局资源调度、异构协同与异常重规划\n• 作业的常驻执行：机器人常驻于‘店区’，接单即唤醒，完工就地归舱补能"
+    p.text = "• 人类的角色升级：目标定义者、安全边界设定者与核心关键节点审核者\n• 系统的角色担当：语言意图理解、全局资源调度、异构协同与异常重规划\n• 作业的常驻执行：机器人常驻于‘定点作业区’，接单即唤醒，完工就地返回对接位补能"
     p.font.size = Pt(14)
     p.font.color.rgb = TEXT_WHITE
     p.space_before = Pt(20)
@@ -308,7 +308,7 @@ def build_presentation():
     p.font.color.rgb = ACCENT_CYAN
     
     p = tf.add_paragraph()
-    p.text = "DeepMatrix = 店区常驻基础设施 + 凤凰系列硬件矩阵 + SEAgent 软件任务智能"
+    p.text = "DeepMatrix = 定点作业区常驻基础设施 + 水下机器人硬件矩阵 + SEAgent 软件任务智能"
     p.font.size = Pt(20)
     p.font.bold = True
     p.font.color.rgb = TEXT_WHITE
@@ -322,7 +322,7 @@ def build_presentation():
     p.space_before = Pt(20)
 
     p = tf.add_paragraph()
-    p.text = "1. 店区常驻（Station Resident）：摆脱随船约束，建立定点驻留避风港\n2. 按需唤醒（On-demand Wake）：平时低功耗休眠，接收指令秒级唤醒\n3. 异构协同（Heterogeneous Fleet）：AUV扫测 + 轻重ROV协作闭环\n4. 风险可控（Risk Managed）：基于世界模型与安全边界保护优雅降级"
+    p.text = "1. 定点作业区常驻（Resident Subsea Operations Area，项目定义）：围绕关键资产建立驻留作业区\n2. 按需唤醒（On-demand Wake）：平时低功耗休眠，接收指令后按流程唤醒\n3. 异构协同（Heterogeneous Fleet）：AUV 扫测 + 轻重 ROV 协作闭环\n4. 风险可控（Risk Managed）：水下现场无人、岸基监管、关键节点人工审批"
     p.font.size = Pt(12)
     p.font.color.rgb = TEXT_SILVER
     p.space_before = Pt(8)
@@ -333,7 +333,7 @@ def build_presentation():
     tiers = [
         ("顶层：智能任务与认知系统", "面向自然语言交互发布，负责意图校验、全局任务图分解、风险推演与资产知识库沉淀", ACCENT_GREEN),
         ("中间层：环境理解与任务分配", "结合世界模型进行水下多模态建模、时空约束求解及多机器人协同调度", ACCENT_CYAN),
-        ("底层：店区常驻执行端", "由凤凰系列机器人硬件矩阵与海床基停靠、充电、通信基础设施构成的实体", TEXT_WHITE)
+        ("底层：定点作业区常驻执行端", "由水下机器人硬件矩阵与海底对接站停靠、充电、通信基础设施构成的实体", TEXT_WHITE)
     ]
     for idx, (t, d, col) in enumerate(tiers):
         card = add_card(s9, Inches(0.8), Inches(1.8 + idx * 1.65), Inches(11.733), Inches(1.4))
@@ -350,23 +350,23 @@ def build_presentation():
         pd.font.color.rgb = TEXT_SILVER
         pd.space_before = Pt(4)
 
-    # Slide 10: Subsea Station Zone Execution (店区执行机构)
+    # Slide 10: Resident Subsea Operations Area Execution (定点作业区执行机构)
     s10 = add_blank_slide()
-    add_header(s10, "常驻“店区”执行机构：为定点长期作业而生", "PART 2: ARCHITECTURE")
+    add_header(s10, "定点作业区常驻执行端：为长期作业而生", "PART 2: ARCHITECTURE")
     c10 = add_card(s10, Inches(0.8), Inches(1.8), Inches(11.733), Inches(5.0))
     if os.path.exists(os.path.join(robot_dir, "凤凰座.png")):
         s10.shapes.add_picture(os.path.join(robot_dir, "凤凰座.png"), Inches(1.2), Inches(2.2), Inches(4.5), Inches(4.0))
     tf = s10.shapes.add_textbox(Inches(6.0), Inches(2.0), Inches(6.2), Inches(4.5)).text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "‘店区’（Subsea Station Zone）常驻优势"
+    p.text = "‘定点作业区’（Resident Subsea Operations Area，项目定义）"
     p.font.size = Pt(18)
     p.font.bold = True
     p.font.color.rgb = ACCENT_CYAN
     
     pts = [
         "定点作业区硬核安放：牢固立足海床，耐泥沙冲刷沉降",
-        "无导线高效充电：感应式电能传输，免除水下插拔机械磨损",
+        "感应式补能：采用非接触式电能传输，降低水下插拔机械磨损",
         "水声中继与边缘节点：承载局部高频数据处理与指令转发",
         "去魔幻化专业设计：完全契合深海工程标准化接驳接口"
     ]
@@ -392,7 +392,7 @@ def build_presentation():
     p.font.color.rgb = ACCENT_GREEN
     
     steps = [
-        "1. 意图解析：基于水下垂域大模型拆解任务意图",
+        "1. 意图解析：基于水下领域专用大模型拆解任务意图",
         "2. 边界反问：缺失约束时主动交互反问补齐",
         "3. 准入评估：结合世界模型与准入规则判定安全",
         "4. 约束求解：MILP 算法分配多机时间窗口与电量",
@@ -422,7 +422,7 @@ def build_presentation():
     points = [
         "一次作业，永久沉淀：告别数据存进硬盘‘吃灰’现象",
         "多模态知识入库：声呐点云、视频切片、关节力力矩结构化",
-        "故障避坑自愈：遭遇相似水流或紧固挂卡时秒级调用历史方案",
+        "历史处置检索：遭遇相似水流或紧固挂卡时，按版本检索历史处置方案",
         "水下资产履历构建：精准追踪每个水下阀门疲劳演变曲线"
     ]
     for pt in points:
@@ -434,12 +434,12 @@ def build_presentation():
 
     # Slide 13: Phoenix Fleet Overview
     s13 = add_blank_slide()
-    add_header(s13, "凤凰系列硬件矩阵：常驻水下作业的硬件底座", "PART 3: PHOENIX HARDWARE")
+    add_header(s13, "水下机器人硬件矩阵：常驻水下作业的硬件底座", "PART 3: SUBSEA ROBOTICS")
     robots = [
-        ("凤凰 AUV", "AUV.png", "大范围水下地貌与管线扫测巡线"),
-        ("凤凰观察级 ROV", "观察级ROV.png", "近场高清视觉确认与悬停复核"),
+        ("巡检 AUV", "AUV.png", "大范围水下地貌与管线扫测巡线"),
+        ("观察级 ROV", "观察级ROV.png", "近场高清视觉确认与悬停复核"),
         ("凤凰工作级 ROV", "工作级ROV.png", "双臂高负载切阀与工程抢修"),
-        ("凤凰海床基", "凤凰座.png", "店区停靠、无线充电与水声中继")
+        ("海床作业装备构型参照", "凤凰座.png", "仅参考低矮宽体布局，非海底对接站实物")
     ]
     for idx, (title, img_name, desc) in enumerate(robots):
         x_pos = Inches(0.8 + idx * 2.98)
@@ -467,21 +467,21 @@ def build_presentation():
 
     # Slide 14: End-to-End Task Chain Coverage
     s14 = add_blank_slide()
-    add_header(s14, "能力互补：覆盖从扫测、复核到工程干预的全任务链", "PART 3: PHOENIX HARDWARE")
+    add_header(s14, "能力互补：覆盖从扫测、复核到工程干预的全任务链", "PART 3: SUBSEA ROBOTICS")
     c14 = add_card(s14, Inches(0.8), Inches(1.8), Inches(11.733), Inches(5.0))
     tf = c14.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "凤凰系列全生命周期分工协作链"
+    p.text = "水下机器人全流程分工协作链"
     p.font.size = Pt(18)
     p.font.bold = True
     p.font.color.rgb = ACCENT_GREEN
     
     chain = [
-        ("广域扫描探测", "凤凰 AUV 率先出动，进行千米水下声呐扫测，发现渗漏异常语义"),
-        ("近场高清确认", "唤醒凤凰观察级 ROV 悬停近距离观察，摄像头结合声呐定位精细故障"),
+        ("广域扫描探测", "巡检 AUV 率先出动，进行千米水下声呐扫测，发现渗漏异常语义"),
+        ("近场高清确认", "唤醒观察级 ROV 悬停近距离观察，摄像头结合声呐定位精细故障"),
         ("强力工程干预", "凤凰工作级 ROV 出动双臂，自适应切换大扭矩控制对准切紧阀门止漏"),
-        ("二次扫测闭环", "凤凰 AUV 重新扫测确认渗漏消失，报告自动归档入库")
+        ("二次扫测闭环", "巡检 AUV 重新扫测确认渗漏消失，报告自动归档入库")
     ]
     for title, desc in chain:
         pi = tf.add_paragraph()
@@ -495,22 +495,22 @@ def build_presentation():
         pd.font.size = Pt(11)
         pd.font.color.rgb = TEXT_SILVER
 
-    # Slide 15: Station Zone Infrastructure (补能与通信)
+    # Slide 15: Resident Subsea Operations Area Infrastructure (补能与通信)
     s15 = add_blank_slide()
-    add_header(s15, "店区基础设施：无导线补能与水声边缘中继", "PART 3: PHOENIX HARDWARE")
+    add_header(s15, "定点作业区基础设施", "PART 3: RESIDENT INFRASTRUCTURE")
     c15 = add_card(s15, Inches(0.8), Inches(1.8), Inches(11.733), Inches(5.0))
     tf = c15.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "店区基站四大硬核防护系统"
+    p.text = "定点作业区基站四大硬核防护系统"
     p.font.size = Pt(18)
     p.font.bold = True
     p.font.color.rgb = ACCENT_CYAN
     
     infras = [
         ("泥沙自洁与防沉降机构", "适应复杂海床底质，防吸附沉降"),
-        ("感应式无导线充电盘", "避免湿插拔电极腐蚀损耗，高效率传输"),
-        ("水声高频通信穹顶", "构建店区方圆数公里高可靠声学数据网"),
+        ("感应式充电接口", "避免湿插拔电极腐蚀损耗，具体效率以测试为准"),
+        ("水声通信中继模块", "优先传输任务、状态与压缩事件摘要；覆盖与速率以链路预算和测试为准"),
         ("耐压防爆边缘算力舱", "本地运行世界模型轻量推演与应急降级逻辑")
     ]
     for t, d in infras:
@@ -522,12 +522,12 @@ def build_presentation():
 
     # Slide 16: Software Module 1: Natural Language Interaction
     s16 = add_blank_slide()
-    add_header(s16, "01. 基于垂域模型训练的水下自然语言交互系统", "PART 4: SEAGENT 7 MODULES")
+    add_header(s16, "01. 基于领域专用模型训练的水下自然语言交互系统", "PART 4: SEAGENT 7 MODULES")
     c16 = add_card(s16, Inches(0.8), Inches(1.8), Inches(5.7), Inches(5.0), ACCENT_CYAN)
     tf = c16.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "水下工程垂域大模型交互"
+    p.text = "水下工程领域专用大模型交互"
     p.font.size = Pt(16)
     p.font.bold = True
     p.font.color.rgb = ACCENT_CYAN
@@ -571,7 +571,7 @@ def build_presentation():
     p.font.color.rgb = ACCENT_CYAN
     
     p = tf.add_paragraph()
-    p.text = "• 综合约束模型：整合电量、距离航程、工具载荷与水声窗口\n• 秒级动态求解：采用 Gurobi / MAPPO 算法无冲突平行分派子任务\n• 人工插队接口：保留专家随时干预与优先级重置入口"
+    p.text = "• 综合约束模型：整合电量、距离航程、工具载荷与水声窗口\n• 动态约束求解：采用 Gurobi / MAPPO 生成候选分配方案，性能以基准测试为准\n• 人工插队接口：保留专家随时干预与优先级重置入口"
     p.font.size = Pt(13)
     p.font.color.rgb = TEXT_WHITE
     p.space_before = Pt(16)
@@ -640,7 +640,7 @@ def build_presentation():
     p.font.bold = True
     p.font.color.rgb = ACCENT_CYAN
     p = tf.add_paragraph()
-    p.text = "• 激活局部自治模式：继续完成安全阈值内的局部任务\n• 优雅降级路线：超时失联自动原路返回‘店区’基站归舱"
+    p.text = "• 激活局部自治模式：继续完成安全阈值内的局部任务\n• 优雅降级路线：超时失联自动原路返回‘定点作业区’基站返回对接位"
     p.font.size = Pt(12)
     p.font.color.rgb = TEXT_SILVER
     p.space_before = Pt(12)
@@ -665,17 +665,17 @@ def build_presentation():
 
     # Slide 23: Scenario Story (1): Wake-up
     s23 = add_blank_slide()
-    add_header(s23, "场景闭环（1）：周期任务下发与店区机器人按需唤醒", "PART 5: DEMO SCENARIO")
+    add_header(s23, "场景闭环（1）：周期任务下发与定点作业区机器人按需唤醒", "PART 5: DEMO SCENARIO")
     c23 = add_card(s23, Inches(0.8), Inches(1.8), Inches(11.733), Inches(5.0))
     tf = c23.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "阶段一：常驻‘店区’按需激活"
+    p.text = "阶段一：常驻‘定点作业区’按需激活"
     p.font.size = Pt(18)
     p.font.bold = True
     p.font.color.rgb = ACCENT_CYAN
     p = tf.add_paragraph()
-    p.text = "• 接收岸基周期巡检指令，店区海床基舱门自动打开\n• 凤凰 AUV 从绿色无线充电状态自动解除接驳，平稳出舱\n• 开启上千米水下油气管线沿线的自主声呐与光学巡航扫测"
+    p.text = "• 接收经过审批的周期巡检任务，定点作业区海底对接站解除机械锁止\n• 巡检 AUV 解除接驳，沿开放式导向滑轨驶离对接位\n• 开启水下油气管线沿线的声呐与光学巡航扫测"
     p.font.size = Pt(13)
     p.font.color.rgb = TEXT_WHITE
     p.space_before = Pt(16)
@@ -692,7 +692,7 @@ def build_presentation():
     p.font.bold = True
     p.font.color.rgb = RED_ALERT
     p = tf.add_paragraph()
-    p.text = "• 凤凰 AUV 发现管线渗漏气泡羽流，提取高维语义回传海床基\n• SEAgent 大脑实时分析评估风险等级，暂停后续常规巡线\n• 自动重规划，召唤常驻附近的凤凰观察级与工作级 ROV 协同出动"
+    p.text = "• 巡检 AUV 发现疑似管线渗漏羽流，回传压缩事件摘要、置信度与位置\n• SEAgent 任务编排系统结合资产履历生成近场复核建议\n• 人员审批关键节点后，形成观察级或工作级 ROV 的候选任务"
     p.font.size = Pt(13)
     p.font.color.rgb = TEXT_WHITE
     p.space_before = Pt(16)
@@ -709,7 +709,7 @@ def build_presentation():
     p.font.bold = True
     p.font.color.rgb = ACCENT_GREEN
     p = tf.add_paragraph()
-    p.text = "• 观察级 ROV 近距离高清锁定，工作级 ROV 切换 50Nm 刚度力控拧紧阀门\n• 渗漏阻断后，凤凰 AUV 重新扫描确认，显示绿光打勾成功闭环\n• 全过程日志自动归档写入水下资产履历，反哺知识库"
+    p.text = "• 观察级 ROV 近距离高清锁定，工作级 ROV 切换 50Nm 刚度力控拧紧阀门\n• 渗漏阻断后，巡检 AUV 重新扫描确认，显示绿光打勾成功闭环\n• 全过程日志自动归档写入水下资产履历，反哺知识库"
     p.font.size = Pt(13)
     p.font.color.rgb = TEXT_WHITE
     p.space_before = Pt(16)
@@ -748,7 +748,7 @@ def build_presentation():
     stages = [
         ("阶段 1：仿真数字孪生", "已完成：构建仿真水下物理与传感器推演环境"),
         ("阶段 2：单机 AI 与语言接口", "已完成：SEAgent 1.0 闭环算法与控制接口验证"),
-        ("阶段 3：店区与海床基测试", "在研中：攻坚多机协同与店区基站无导线补能闭环"),
+        ("阶段 3：定点作业区与海底对接站测试", "在研中：攻坚多机协同与定点作业区感应式补能闭环"),
         ("阶段 4：典型海域示范", "规划中：开展深远海油气/风电真实海域试验"),
         ("阶段 5：7x24 商业常驻", "终极目标：实现全自治 7×24 常驻商业运维")
     ]
@@ -791,8 +791,8 @@ def build_presentation():
     
     coops = [
         ("联合研发与课题申报", "合作攻坚国家及省部级深海重大智能装备课题"),
-        ("真实海域场景示范", "与油气/风电业主合作开展店区常驻示范应用"),
-        ("水下标准化接口制定", "共同推动水下无导线补能与语义通信标准统一"),
+        ("真实海域场景示范", "与油气/风电业主合作开展定点作业区常驻示范应用"),
+        ("水下标准化接口制定", "共同推动水下感应式补能与任务数据接口标准统一"),
         ("海洋复合人才共育", "与顶尖高校联合培养 AI + 海洋工程复合型人才")
     ]
     for t, d in coops:
