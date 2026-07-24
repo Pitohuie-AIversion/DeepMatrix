@@ -2,6 +2,14 @@
 __pycache__/
 *.py[cod]
 *$py.class
+*.so
+
+# Environments & Node modules
+node_modules/
+ocr_env/
+.venv/
+env/
+venv/
 
 # Temporary office files
 ~$*.docx
@@ -11,6 +19,8 @@ __pycache__/
 # Large generated output files & presentation builds
 output/
 video/
+qa/
+qa-*/
 
 # Binary presentation and media files
 *.pptx

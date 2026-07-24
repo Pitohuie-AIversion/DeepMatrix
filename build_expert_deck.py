@@ -381,8 +381,11 @@ def build():
     # 01 Cover
     title = "DeepMatrix 常驻水下无人作业体系"
     s = new_slide(1, title, "DeepMatrix SYSTEM", CYAN, False)
-    add_picture_cover(s, cover, 5.9, 0, 7.43, 7.5)
-    veil = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(7.4), Inches(7.5))
+    card(s, 6.05, 0.55, 6.55, 6.35, fill=CARD_ALT, border=CYAN)
+    add_picture_contain(s, phoenix, 6.35, 1.05, 5.95, 4.65)
+    text_box(s, "海床作业装备低矮宽体布局参照", 6.45, 5.75, 5.75, 0.35, 14, WHITE, True, PP_ALIGN.CENTER)
+    text_box(s, "构型参照 · 非海底对接站实物", 6.45, 6.18, 5.75, 0.3, 11, AMBER, True, PP_ALIGN.CENTER)
+    veil = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(5.9), Inches(7.5))
     veil.fill.solid(); veil.fill.fore_color.rgb = BG; veil.line.fill.background()
     text_box(s, "DeepMatrix SYSTEM", 0.78, 0.78, 4.7, 0.32, 10, CYAN, True)
     text_box(s, "DeepMatrix\n常驻水下无人作业体系", 0.75, 1.35, 5.5, 1.85, 31, WHITE, True)
