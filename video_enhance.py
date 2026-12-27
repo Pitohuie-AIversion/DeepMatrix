@@ -1,95 +1,98 @@
-import os
-import sys
 import argparse
-import subprocess
-import shutil
+from fractions import Fraction
+import math
 from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
 
 def run_cmd(cmd, description=None):
     if description:
         print(f"\n>>> {description}")
     print(f"执行命令: {' '.join(cmd)}")
-    result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    result = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
     if result.returncode != 0:
         print(f"命令执行失败:\n{result.stderr}")
         sys.exit(1)
     return result.stdout
 
+
+def probe_fps(input_path):
+    """Keep fractional rates (e.g. 30000/1001) when ffprobe is available."""
+    if shutil.which("ffprobe"):
+        result = subprocess.run(
+            ["ffprobe", "-v", "error", "-select_streams", "v:0",
+             "-show_entries", "stream=avg_frame_rate", "-of", "csv=p=0", str(input_path)],
+            capture_output=True, text=True, errors="replace",
+        )
+        rate = result.stdout.strip()
+        try:
+            if result.returncode == 0 and Fraction(rate) > 0:
+                return rate
+        except (ValueError, ZeroDivisionError):
+            pass
+
+    # Some installations ship just ffmpeg.
+    result = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-i", str(input_path)],
+        capture_output=True, text=True, errors="replace",
+    )
+    match = re.search(r"(\d+(?:\.\d+)?) fps", result.stderr)
+    return match.group(1) if match and float(match.group(1)) > 0 else "30"
+
+
 def enhance_video(input_video, output_video=None, model="realesrgan-x4plus", scale=4, fps=None):
     input_path = Path(input_video).resolve()
-    if not input_path.exists():
-        print(f"错误: 找不到输入视频文件: {input_path}")
-        sys.exit(1)
+    if not input_path.is_file():
+        raise SystemExit(f"找不到输入视频文件: {input_path}")
 
     if output_video is None:
         output_path = input_path.parent / f"{input_path.stem}_enhanced{input_path.suffix}"
     else:
         output_path = Path(output_video).resolve()
+    if output_path == input_path or (output_path.exists() and input_path.samefile(output_path)):
+        raise SystemExit("输入和输出视频不能指向同一个文件。")
+    if not output_path.parent.is_dir():
+        raise SystemExit(f"找不到输出目录: {output_path.parent}")
+    if fps is not None and (not math.isfinite(fps) or fps <= 0):
+        raise SystemExit("帧率必须是有限正数。")
+    fps_val = probe_fps(input_path) if fps is None else str(fps)
 
-    temp_dir = input_path.parent / f"_temp_{input_path.stem}"
-    temp_frames = temp_dir / "frames"
-    temp_enhanced = temp_dir / "enhanced"
-    audio_path = temp_dir / "audio.aac"
+    # Keep the temporary output on the target volume for an atomic final rename.
+    with TemporaryDirectory(prefix=".deepmatrix-", dir=output_path.parent) as tmp:
+        temp_dir = Path(tmp)
+        frames = temp_dir / "frames"
+        enhanced = temp_dir / "enhanced"
+        staged = temp_dir / f"result{output_path.suffix}"
+        frames.mkdir()
+        enhanced.mkdir()
 
-    # 清理并创建临时文件夹
-    if temp_dir.exists():
-        shutil.rmtree(temp_dir)
-    temp_frames.mkdir(parents=True, exist_ok=True)
-    temp_enhanced.mkdir(parents=True, exist_ok=True)
-
-    try:
-        # 1. 拆解图像帧
+        ffmpeg = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y"]
         run_cmd(
-            ["ffmpeg", "-y", "-i", str(input_path), str(temp_frames / "frame_%06d.png")],
-            "【步骤 1/4】使用 FFmpeg 拆解视频帧为 PNG 图像..."
+            [*ffmpeg, "-i", str(input_path), "-map", "0:v:0", str(frames / "frame_%06d.png")],
+            "【步骤 1/3】使用 FFmpeg 拆解视频帧为 PNG 图像...",
         )
-
-        # 2. 提取音频
-        has_audio = False
-        audio_check = subprocess.run(["ffmpeg", "-i", str(input_path)], stderr=subprocess.PIPE, text=True)
-        if "Audio:" in audio_check.stderr:
-            has_audio = True
-            run_cmd(
-                ["ffmpeg", "-y", "-i", str(input_path), "-vn", "-c:a", "copy", str(audio_path)],
-                "【步骤 2/4】提取原始音频..."
-            )
-        else:
-            print("\n>>> 【步骤 2/4】视频不含音频轨迹，跳过音频提取。")
-
-        # 3. AI 超分重建
-        realesrgan_exe = "realesrgan-ncnn-vulkan.exe"
         run_cmd(
-            [realesrgan_exe, "-i", str(temp_frames), "-o", str(temp_enhanced), "-n", model, "-s", str(scale)],
-            f"【步骤 3/4】使用 Real-ESRGAN 进行 AI 画质增强 (模型: {model}, 放大: {scale}x)..."
+            ["realesrgan-ncnn-vulkan.exe", "-i", str(frames), "-o", str(enhanced),
+             "-n", model, "-s", str(scale)],
+            f"【步骤 2/3】使用 Real-ESRGAN 进行 AI 画质增强 (模型: {model}, 放大: {scale}x)...",
         )
+        # Map the first audio track directly when present. No intermediate AAC
+        # container, extra audio extraction pass or stderr track detection.
+        run_cmd(
+            [*ffmpeg, "-framerate", fps_val, "-i", str(enhanced / "frame_%06d.png"),
+             "-i", str(input_path), "-map", "0:v:0", "-map", "1:a:0?", "-c:a", "copy",
+             "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", str(staged)],
+            f"【步骤 3/3】使用 FFmpeg 重新合成视频 (帧率: {fps_val} fps)...",
+        )
+        if not staged.is_file() or not staged.stat().st_size:
+            raise SystemExit("合成视频为空，保留原输出文件。")
+        staged.replace(output_path)
+    print(f"视频画质修复完成！输出文件路径：\n{output_path}")
 
-        # 4. 重新合成视频
-        if fps is None:
-            # 自动探测帧率
-            probe_cmd = ["ffmpeg", "-i", str(input_path)]
-            probe_res = subprocess.run(probe_cmd, stderr=subprocess.PIPE, text=True)
-            import re
-            fps_match = re.search(r'(\d+(?:\.\d+)?) fps', probe_res.stderr)
-            fps_val = fps_match.group(1) if fps_match else "30"
-        else:
-            fps_val = str(fps)
-
-        encode_cmd = ["ffmpeg", "-y", "-framerate", fps_val, "-i", str(temp_enhanced / "frame_%06d.png")]
-        if has_audio and audio_path.exists():
-            encode_cmd.extend(["-i", str(audio_path), "-c:a", "copy"])
-        encode_cmd.extend(["-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", str(output_path)])
-
-        run_cmd(encode_cmd, f"【步骤 4/4】使用 FFmpeg 重新合成为高清视频 (帧率: {fps_val} fps)...")
-
-        print(f"\n==========================================")
-        print(f"🎉 视频画质修复完成！输出文件路径：\n{output_path}")
-        print(f"==========================================")
-
-    finally:
-        # 清理临时目录
-        if temp_dir.exists():
-            shutil.rmtree(temp_dir)
-            print("临时工作目录已自动清理。")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="FFmpeg + Real-ESRGAN Conda 视频画质提升工具")
