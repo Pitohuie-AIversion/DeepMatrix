@@ -56,7 +56,7 @@ python build_expert_deck.py
 
 ### 2. 视频 4K AI 画质修复工具 (`video_enhance.py`)
 
-结合 FFmpeg 与 Real-ESRGAN Vulkan 引擎，实现视频拆帧、音频提取、AI 画质放大与音视频自动合成：
+结合 FFmpeg 与 Real-ESRGAN Vulkan 引擎完成视频拆帧和画质放大。合成时直接复制原视频的第一条音轨，无音轨的视频也可处理。可选安装 ffprobe 以保留分数帧率。
 
 ```bash
 # 基础用法（默认 4x 超分，输出带 _enhanced 后缀的视频）
@@ -67,6 +67,10 @@ python video_enhance.py input_video.mp4 -o output_4k.mp4 -m realesrgan-x4plus -s
 ```
 
 ---
+
+输入和输出必须是不同文件，且输出目录需已存在。临时帧存放在输出目录下的独立文件夹。工具会检查拆帧与增强后的 PNG 序列，确认编号连续、文件非空、帧数一致。若解码失败或最终编码帧数与拆帧结果不符，工具会保留已有的输出文件。音频采用直拷，目标容器需支持源音频编码。对于可变帧率视频，工具仍按固定帧率输出。
+
+运行 `python -m unittest discover -s tests -v` 可检查错误处理和流程。安装 FFmpeg 后还会验证无音轨和 PCM 音轨两种视频的拆帧与合成，以及增强帧缺失或损坏时的文件保护。测试使用合成视频和模拟的超分步骤，无需 Vulkan。
 
 ### 3. 背景融合与 AI 重构工具链 (`tools/background_fusion/`)
 
