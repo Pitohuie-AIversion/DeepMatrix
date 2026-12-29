@@ -44,6 +44,21 @@ def probe_fps(input_path):
     return match.group(1) if match and float(match.group(1)) > 0 else "30"
 
 
+def check_frames(directory, expected=None):
+    """Require a non-empty sequence numbered from 1 without gaps or extras."""
+    # FFmpeg's image2 reader can treat the first missing frame as normal EOF.
+    count = sum(1 for _ in directory.glob("*.png"))
+    if not count:
+        raise SystemExit(f"未生成视频帧: {directory.name}")
+    if expected is not None and count != expected:
+        raise SystemExit(f"增强帧数与拆帧结果不符（应为 {expected}，实际 {count}）。")
+    for number in range(1, count + 1):
+        frame = directory / f"frame_{number:06d}.png"
+        if not frame.is_file() or not frame.stat().st_size:
+            raise SystemExit(f"视频帧缺失或为空: {directory.name}/{frame.name}")
+    return count
+
+
 def enhance_video(input_video, output_video=None, model="realesrgan-x4plus", scale=4, fps=None):
     input_path = Path(input_video).resolve()
     if not input_path.is_file():
@@ -70,26 +85,33 @@ def enhance_video(input_video, output_video=None, model="realesrgan-x4plus", sca
         frames.mkdir()
         enhanced.mkdir()
 
-        ffmpeg = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y"]
+        ffmpeg = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y",
+                  "-xerror", "-err_detect", "explode"]
         run_cmd(
             [*ffmpeg, "-i", str(input_path), "-map", "0:v:0", str(frames / "frame_%06d.png")],
             "【步骤 1/3】使用 FFmpeg 拆解视频帧为 PNG 图像...",
         )
+        frame_count = check_frames(frames)
         run_cmd(
             ["realesrgan-ncnn-vulkan.exe", "-i", str(frames), "-o", str(enhanced),
              "-n", model, "-s", str(scale)],
             f"【步骤 2/3】使用 Real-ESRGAN 进行 AI 画质增强 (模型: {model}, 放大: {scale}x)...",
         )
+        check_frames(enhanced, frame_count)
         # Map the first audio track directly when present. No intermediate AAC
         # container, extra audio extraction pass or stderr track detection.
-        run_cmd(
-            [*ffmpeg, "-framerate", fps_val, "-i", str(enhanced / "frame_%06d.png"),
+        progress = run_cmd(
+            [*ffmpeg, "-progress", "pipe:1", "-framerate", fps_val, "-i", str(enhanced / "frame_%06d.png"),
              "-i", str(input_path), "-map", "0:v:0", "-map", "1:a:0?", "-c:a", "copy",
              "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", str(staged)],
             f"【步骤 3/3】使用 FFmpeg 重新合成视频 (帧率: {fps_val} fps)...",
         )
         if not staged.is_file() or not staged.stat().st_size:
             raise SystemExit("合成视频为空，保留原输出文件。")
+        # Verify the encoder's final frame count without another decode pass.
+        counts = re.findall(r"^frame= *(\d+)$", progress, re.MULTILINE)
+        if not progress.rstrip().endswith("progress=end") or not counts or int(counts[-1]) != frame_count:
+            raise SystemExit("无法确认视频已合成全部帧，保留原输出文件。")
         staged.replace(output_path)
     print(f"视频画质修复完成！输出文件路径：\n{output_path}")
 
